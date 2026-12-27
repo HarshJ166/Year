@@ -8,10 +8,8 @@ It is a personal app. Sign-in and backup on the live server work only for its ow
 
 | | |
 |---|---|
-| **Android app** | [Install page](https://expo.dev/accounts/harsh268/projects/year/builds/1670e89c-8789-4def-a9da-0d3061b8e2cf) or [direct APK](https://expo.dev/artifacts/eas/Tdl2V9wb1WCqhHWIA3odiJ4DWZBJAM6rFlYrdcfj4wI.apk) |
+| **Android app** | [Download Year.apk](https://github.com/HarshJ166/Year/releases/latest/download/Year.apk) (106 MB) or see [all releases](https://github.com/HarshJ166/Year/releases) |
 | **Web app** | [year.work-harsh268.workers.dev](https://year.work-harsh268.workers.dev) |
-
-Version 1.0.0, built on 27 December 2026. Expo deletes the APK on **10 January 2027**, so the Android links stop working then and need replacing with a newer build.
 
 To install on Android, open the link on the phone, download the APK, and allow installing from your browser when asked. To update, install the new one over the old one. Uninstalling first erases anything not backed up.
 
