@@ -1,0 +1,25 @@
+// One line per icon, also listed in icons.d.ts. Importing 'phosphor-react-native' itself puts all 1,500 in the app, about 5 MB.
+export { Bell } from 'phosphor-react-native/src/icons/Bell';
+export { CalendarDots } from 'phosphor-react-native/src/icons/CalendarDots';
+export { CaretLeft } from 'phosphor-react-native/src/icons/CaretLeft';
+export { CaretRight } from 'phosphor-react-native/src/icons/CaretRight';
+export { Check } from 'phosphor-react-native/src/icons/Check';
+export { CheckCircle } from 'phosphor-react-native/src/icons/CheckCircle';
+export { CheckSquare } from 'phosphor-react-native/src/icons/CheckSquare';
+export { ClockCounterClockwise } from 'phosphor-react-native/src/icons/ClockCounterClockwise';
+export { Export } from 'phosphor-react-native/src/icons/Export';
+export { Fingerprint } from 'phosphor-react-native/src/icons/Fingerprint';
+export { GoogleLogo } from 'phosphor-react-native/src/icons/GoogleLogo';
+export { ListBullets } from 'phosphor-react-native/src/icons/ListBullets';
+export { LockSimple } from 'phosphor-react-native/src/icons/LockSimple';
+export { Moon } from 'phosphor-react-native/src/icons/Moon';
+export { NotePencil } from 'phosphor-react-native/src/icons/NotePencil';
+export { Notebook } from 'phosphor-react-native/src/icons/Notebook';
+export { Plus } from 'phosphor-react-native/src/icons/Plus';
+export { Receipt } from 'phosphor-react-native/src/icons/Receipt';
+export { SignOut } from 'phosphor-react-native/src/icons/SignOut';
+export { SlidersHorizontal } from 'phosphor-react-native/src/icons/SlidersHorizontal';
+export { UploadSimple } from 'phosphor-react-native/src/icons/UploadSimple';
+export { UserCircle } from 'phosphor-react-native/src/icons/UserCircle';
+export { Wallet } from 'phosphor-react-native/src/icons/Wallet';
+export { X } from 'phosphor-react-native/src/icons/X';

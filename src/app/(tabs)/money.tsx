@@ -1,6 +1,6 @@
 import { View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
-import { ListBullets, SlidersHorizontal } from 'phosphor-react-native';
+import { ListBullets, SlidersHorizontal } from '../../ui/icons.js';
 import Svg, { Circle, Line, Polyline } from 'react-native-svg';
 import { setSetting, setting, useStore } from '../../db.ts';
 import { MONTHS, dateOf } from '../../lib/days.ts';

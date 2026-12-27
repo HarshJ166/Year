@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
-import { Plus, X } from 'phosphor-react-native';
+import { Plus, X } from '../ui/icons.js';
 import { newId, put } from '../db.ts';
 import { rupees, toPaise } from '../lib/money.ts';
 import { accounts, categories } from '../moneyStore.ts';

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
-import { CaretLeft, CaretRight } from 'phosphor-react-native';
+import { CaretLeft, CaretRight } from '../ui/icons.js';
 import { all, useStore } from '../db.ts';
 import { MONTHS, addDays, dateOf, longDate } from '../lib/days.ts';
 import { effect, monthLength, rupees, type Spend } from '../lib/money.ts';

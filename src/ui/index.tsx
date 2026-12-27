@@ -3,7 +3,7 @@ import { AppState, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleS
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
-import { CaretLeft, Check as CheckIcon } from 'phosphor-react-native';
+import { CaretLeft, Check as CheckIcon } from './icons.js';
 import { reload } from '../db.ts';
 import { dayOf } from '../lib/days.ts';
 import { dotsSvg } from '../lib/dots.ts';

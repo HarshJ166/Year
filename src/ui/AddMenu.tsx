@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, Pressable, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
-import { CheckSquare, NotePencil, Plus, Receipt, UploadSimple, X, type Icon } from 'phosphor-react-native';
+import { CheckSquare, NotePencil, Plus, Receipt, UploadSimple, X, type Icon } from './icons.js';
 import { useLock } from '../lock.ts';
 import { pickScreenshot } from '../receipt.ts';
 import { useTheme } from '../theme.ts';

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { BackHandler, View } from 'react-native';
-import { LockSimple } from 'phosphor-react-native';
+import { LockSimple } from './icons.js';
 import { hide, retry, unlock, useLock } from '../lock.ts';
 import { useTheme } from '../theme.ts';
 import { Button, Screen, T } from './index.tsx';

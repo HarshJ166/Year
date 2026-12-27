@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Platform, Pressable, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Bell, Export, Fingerprint, GoogleLogo, SignOut, SlidersHorizontal, type Icon } from 'phosphor-react-native';
+import { Bell, Export, Fingerprint, GoogleLogo, SignOut, SlidersHorizontal, type Icon } from '../../ui/icons.js';
 import { all, useStore } from '../../db.ts';
 import { exportEverything } from '../../export.ts';
 import { marks } from '../../habitStore.ts';

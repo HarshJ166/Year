@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 import { router } from 'expo-router';
-import { ClockCounterClockwise } from 'phosphor-react-native';
+import { ClockCounterClockwise } from '../../ui/icons.js';
 import { longDate } from '../../lib/days.ts';
 import { useTheme } from '../../theme.ts';
 import { IconButton, T, useToday } from '../../ui';

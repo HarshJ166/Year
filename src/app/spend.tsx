@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
-import { CaretLeft, CaretRight } from 'phosphor-react-native';
+import { CaretLeft, CaretRight } from '../ui/icons.js';
 import { all, newId, put, remove } from '../db.ts';
 import { MONTHS, addDays, dateOf, timeOfDay } from '../lib/days.ts';
 import { effect, findDuplicate, monthSummary, rupees, toPaise, whenText, type Spend } from '../lib/money.ts';

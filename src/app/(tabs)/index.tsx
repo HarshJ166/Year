@@ -1,6 +1,6 @@
 import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
-import { CaretLeft, Moon } from 'phosphor-react-native';
+import { CaretLeft, Moon } from '../../ui/icons.js';
 import { all, put, setSetting, setting, useStore } from '../../db.ts';
 import { activeHabits, habits, mark, marks, openHabits } from '../../habitStore.ts';
 import { addDays, dayOfYear, longDate, yearLength } from '../../lib/days.ts';

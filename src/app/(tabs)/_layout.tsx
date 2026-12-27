@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router, Tabs, usePathname, type Href } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CalendarDots, CheckCircle, Notebook, UserCircle, Wallet, type Icon } from 'phosphor-react-native';
+import { CalendarDots, CheckCircle, Notebook, UserCircle, Wallet, type Icon } from '../../ui/icons.js';
 import { font, useTheme } from '../../theme.ts';
 import { T } from '../../ui';
 import { AddMenu } from '../../ui/AddMenu.tsx';
