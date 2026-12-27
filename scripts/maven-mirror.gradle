@@ -1,0 +1,19 @@
+// Maven Central limits Expo's shared build servers ("429 Too Many Requests"), which fails builds at random.
+// This asks Google's public copy of Maven Central instead. Installed by eas-build-post-install.
+def mirror = uri('https://maven-central.storage-download.googleapis.com/maven2/')
+def useMirror = { repo ->
+    if (repo instanceof MavenArtifactRepository && repo.url?.host in ['repo.maven.apache.org', 'repo1.maven.org']) repo.url = mirror
+}
+// First in line, because Gradle's plugin site forwards ordinary libraries to Maven Central.
+def mirrorFirst = { repos -> repos.all(useMirror); repos.maven { url = mirror } }
+beforeSettings { settings ->
+    mirrorFirst(settings.pluginManagement.repositories)
+    settings.pluginManagement.repositories.google()
+    settings.pluginManagement.repositories.gradlePluginPortal()
+    mirrorFirst(settings.buildscript.repositories)
+    settings.dependencyResolutionManagement.repositories.all(useMirror)
+}
+allprojects {
+    mirrorFirst(buildscript.repositories)
+    mirrorFirst(repositories)
+}

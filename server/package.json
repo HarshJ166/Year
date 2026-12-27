@@ -1,0 +1,21 @@
+{
+  "name": "year-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "check": "tsc --noEmit",
+    "test": "node --test src/*.test.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "@better-auth/expo": "^1.7.32",
+    "better-auth": "^1.7.32",
+    "hono": "^5.0.6"
+  }
+}

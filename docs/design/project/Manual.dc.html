@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unreadable screenshot or cash</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#1C1D20}a:hover{color:#5A5C5E}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #1C1D20;outline-offset:2px}
+input::placeholder{color:#5A5C5E;opacity:1}
+@media (prefers-reduced-motion: reduce){span{transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #F2F4F1; color: #1C1D20; font-family: Parkinsans, system-ui, sans-serif; font-size: 16px; line-height: 1.4"><main style="flex: 1; min-height: 0; overflow: hidden auto; scrollbar-width: none; padding: 28px 24px 0; display: flex; flex-direction: column"><div style="display: flex; align-items: center; justify-content: space-between; margin: -8px 0 22px -10px"><a href="Money.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><span style="font-size: 15px; color: #5A5C5E"></span></div><h1 style="margin: 0; font-size: 30px; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance">We couldn’t read the amount</h1><p style="margin: 10px 0 0; color: #5A5C5E">Type it in. You can add cash spending here too.</p><label for="am" style="margin: 0; font-size: 15px; font-weight: 500; color: #5A5C5E; display: block; margin: 24px 0 10px">Amount in ₹</label><input id="am" inputmode="decimal" value="{{ amt }}" onInput="{{ type }}" placeholder="0" style="box-sizing: border-box; width: 100%; min-height: 54px; border: 1px solid #858787; border-radius: 14px; padding: 0 16px; background: #FAFBF9; color: #1C1D20; font: 400 17px Parkinsans, system-ui, sans-serif; min-height: 84px; font-size: 48px; font-weight: 600; letter-spacing: -0.025em"><p role="status" style="margin: 8px 0 0; min-height: 21px; font-size: 15px; font-weight: 500">{{ err }}</p>
+<h2  style="margin: 0; font-size: 15px; font-weight: 500; color: #5A5C5E; display: block; margin: 12px 0 10px">Paid from</h2><div style="display: flex; padding: 3px; border: 1px solid #858787; border-radius: 14px"><sc-for list="{{ acc }}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.tap }}" style="flex: 1; min-height: 44px; padding: 0 6px; border: 0; border-radius: 11px; background: {{ o.bg }}; color: {{ o.col }}; font: 500 14px Parkinsans, system-ui, sans-serif; line-height: 1.2; cursor: pointer">{{ o.l }}</button></sc-for></div><h2  style="margin: 0; font-size: 15px; font-weight: 500; color: #5A5C5E; display: block; margin: 24px 0 10px">Category</h2><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ cats }}" as="c" hint-placeholder-count="6"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.tap }}" style="min-height: 46px; padding: 0 17px; border: 1px solid {{ c.bd }}; border-radius: 14px; background: {{ c.bg }}; color: {{ c.col }}; font: 500 15px Parkinsans, system-ui, sans-serif; cursor: pointer">{{ c.l }}</button></sc-for></div><div style="flex: 1; min-height: 16px"></div><a href="Money.dc.html" style="min-height: 54px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #FFC92B; color: #1C1D20; font: 500 16px Parkinsans, system-ui, sans-serif; text-decoration: none; margin-bottom: 24px">Save expense</a></main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const segs=(ls,on,f)=>ls.map((l,i)=>({l,on:i===on,bg:i===on?'#1C1D20':'transparent',col:i===on?'#F2F4F1':'#1C1D20',tap:()=>f(i)}));
+class Component extends DCLogic {
+state = {s:2,a:2,amt:'180'};
+renderVals() {
+const {s,a,amt}=this.state,n=Number(amt.replace(/,/g,''));return {amt,type:e=>this.setState({amt:e.target.value}),err:amt&&!(n>0)?'Enter an amount above ₹0.':'',acc:segs(['Savings','Card','Cash'],a,a=>this.setState({a})),cats:["Bills", "Groceries", "Eating out", "Travel", "Shopping", "Health"].map((l,i)=>{const k=i===s;return {l,on:k,bg:k?'#1C1D20':'transparent',bd:k?'#1C1D20':'#858787',col:k?'#F2F4F1':'#1C1D20',tap:()=>this.setState({s:i})};})};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a habit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F4F1}a:hover{color:#A6A8A7}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #F2F4F1;outline-offset:2px}
+input::placeholder{color:#A6A8A7;opacity:1}
+@media (prefers-reduced-motion: reduce){span{transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #1C1D20; color: #F2F4F1; font-family: Parkinsans, system-ui, sans-serif; font-size: 16px; line-height: 1.4"><main style="flex: 1; min-height: 0; overflow: hidden auto; scrollbar-width: none; padding: 28px 24px 0; display: flex; flex-direction: column"><div style="display: flex; align-items: center; justify-content: space-between; margin: -8px 0 22px -10px"><a href="YearNight.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><span style="font-size: 15px; color: #A6A8A7"></span></div><h1 style="margin: 0; font-size: 30px; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance">Add a habit</h1><label for="hn" style="margin: 0; font-size: 15px; font-weight: 500; color: #A6A8A7; display: block; margin: 24px 0 10px">What will you do?</label><input id="hn" value="Strength training" style="box-sizing: border-box; width: 100%; min-height: 54px; border: 1px solid #77797A; border-radius: 14px; padding: 0 16px; background: #26272A; color: #F2F4F1; font: 400 17px Parkinsans, system-ui, sans-serif">
+<h2  style="margin: 0; font-size: 15px; font-weight: 500; color: #A6A8A7; display: block; margin: 24px 0 10px">How often?</h2><div style="display: flex; padding: 3px; border: 1px solid #77797A; border-radius: 14px"><sc-for list="{{ often }}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.tap }}" style="flex: 1; min-height: 44px; padding: 0 6px; border: 0; border-radius: 11px; background: {{ o.bg }}; color: {{ o.col }}; font: 500 14px Parkinsans, system-ui, sans-serif; line-height: 1.2; cursor: pointer">{{ o.l }}</button></sc-for></div><sc-if value="{{ showDays }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 6px; margin-top: 10px"><sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><button type="button" aria-label="{{ d.name }}" aria-pressed="{{ d.on }}" onClick="{{ d.tap }}" style="flex: 1; min-height: 44px; padding: 0; border: 1px solid {{ d.bd }}; border-radius: 14px; background: {{ d.bg }}; color: {{ d.col }}; font: 500 15px Parkinsans, system-ui, sans-serif; cursor: pointer">{{ d.l }}</button></sc-for></div></sc-if><sc-if value="{{ showTimes }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 6px; margin-top: 10px"><sc-for list="{{ times }}" as="d" hint-placeholder-count="7"><button type="button" aria-label="{{ d.name }}" aria-pressed="{{ d.on }}" onClick="{{ d.tap }}" style="flex: 1; min-height: 44px; padding: 0; border: 1px solid {{ d.bd }}; border-radius: 14px; background: {{ d.bg }}; color: {{ d.col }}; font: 500 15px Parkinsans, system-ui, sans-serif; cursor: pointer">{{ d.l }}</button></sc-for></div></sc-if><p style="margin: 10px 0 0; font-size: 15px; color: #A6A8A7">{{ hint }}</p>
+<h2  style="margin: 0; font-size: 15px; font-weight: 500; color: #A6A8A7; display: block; margin: 24px 0 10px">When should we ask?</h2><div style="display: flex; padding: 3px; border: 1px solid #77797A; border-radius: 14px"><sc-for list="{{ ask }}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.tap }}" style="flex: 1; min-height: 44px; padding: 0 6px; border: 0; border-radius: 11px; background: {{ o.bg }}; color: {{ o.col }}; font: 500 14px Parkinsans, system-ui, sans-serif; line-height: 1.2; cursor: pointer">{{ o.l }}</button></sc-for></div><p style="margin: 10px 0 0; font-size: 15px; color: #A6A8A7">{{ askHint }}</p><div style="flex: 1; min-height: 16px"></div><a href="YearNight.dc.html" style="min-height: 54px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #FFC92B; color: #1C1D20; font: 500 16px Parkinsans, system-ui, sans-serif; text-decoration: none; margin-bottom: 24px">Add habit</a></main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const segs=(ls,on,f)=>ls.map((l,i)=>({l,on:i===on,bg:i===on?'#F2F4F1':'transparent',col:i===on?'#1C1D20':'#F2F4F1',tap:()=>f(i)}));
+class Component extends DCLogic {
+state = {f:1,d:[true,false,true,false,true,true,false],t:3,a:0};
+renderVals() {
+const {f,d,t,a}=this.state,st=o=>({on:o,bg:o?'#F2F4F1':'transparent',bd:o?'#F2F4F1':'#77797A',col:o?'#1C1D20':'#F2F4F1'}),W=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+return {often:segs(['Every day','Chosen days','Times a week'],f,f=>this.setState({f})),showDays:f===1,showTimes:f===2,days:W.map((n,i)=>({...st(d[i]),name:n,l:n[0],tap:()=>this.setState({d:d.map((x,j)=>j===i?!x:x)})})),times:[1,2,3,4,5,6].map(n=>({...st(n===t),name:n+' times a week',l:n,tap:()=>this.setState({t:n})})),
+hint:f===0?'You can still skip a day when you need to.':f===1?(7-d.filter(Boolean).length)+' rest days a week. They never count as missed.':'Any '+t+(t===1?' day':' days')+' in the week will do.',ask:segs(['Same night','Next morning'],a,a=>this.setState({a})),askHint:a?'Best for sleep and anything that ends after midnight.':'With your 11:30 PM reminder.'};
+}
+}
+</script>
+</body>
+</html>

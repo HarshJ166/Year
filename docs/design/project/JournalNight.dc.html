@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Journal at the end of the day</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F4F1}a:hover{color:#A6A8A7}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #F2F4F1;outline-offset:2px}
+input::placeholder{color:#A6A8A7;opacity:1}
+@media (prefers-reduced-motion: reduce){span{transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #1C1D20; color: #F2F4F1; font-family: Parkinsans, system-ui, sans-serif; font-size: 16px; line-height: 1.4"><main style="flex: 1; min-height: 0; overflow: hidden auto; scrollbar-width: none; padding: 28px 24px 0; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 500">Thursday, 11:30 PM</span><h1 style="margin: 0; font-size: 30px; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em; margin-top: 14px">How was today?</h1>
+<div style="display: flex; justify-content: space-between; margin: 26px -6px 0"><sc-for list="{{ moods }}" as="m" hint-placeholder-count="5"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.tap }}" style="width: 62px; min-height: 66px; padding: 0; border: 0; background: none; color: {{ m.col }}; font: {{ m.w }} 14px Parkinsans, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: space-between; cursor: pointer"><span style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; background: {{ m.bg }}; box-shadow: {{ m.ring }}"></span>{{ m.l }}</button></sc-for></div>
+<label for="entry" style="margin: 0; font-size: 15px; font-weight: 500; color: #A6A8A7; margin-top: 28px">What’s on your mind?</label><textarea id="entry" style="flex: 1; margin-top: 10px; box-sizing: border-box; width: 100%; resize: none; border: 0; padding: 0; background: transparent; color: #F2F4F1; font: 400 19px/1.55 Parkinsans, system-ui, sans-serif; letter-spacing: -0.01em">Long day. The client call moved twice and I kept replaying it in my head on the way home.
+
+The walk helped. Left the phone in my pocket and by the second round I had stopped thinking about it.</textarea>
+<div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #343538; min-height: 60px"><span style="font-size: 15px">Include in weekly note</span><button type="button" role="switch" aria-checked="{{ inc }}" aria-label="Include in weekly note" onClick="{{ flip }}" style="width: 50px; height: 44px; border: 0; background: none; padding: 7px 0; cursor: pointer"><span style="display: flex; justify-content: {{ side }}; width: 50px; height: 30px; box-sizing: border-box; padding: 3px; border-radius: 15px; background: {{ track }}"><span style="width: 24px; height: 24px; border-radius: 50%; background: #1C1D20"></span></span></button></div>
+<a href="WeeklyNoteNight.dc.html" style="min-height: 54px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #FFC92B; color: #1C1D20; font: 500 16px Parkinsans, system-ui, sans-serif; text-decoration: none; margin-bottom: 18px">Save entry</a></main><nav aria-label="Main" style="padding: 8px 10px 14px; display: flex; align-items: center; background: #1C1D20; border-top: 1px solid #343538"><a href="MainNight.dc.html" style="flex: 1; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #A6A8A7; font-size: 12px; font-weight: 400"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span>Today</span></a><a href="YearNight.dc.html" style="flex: 1; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #A6A8A7; font-size: 12px; font-weight: 400"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></svg><span>Habits</span></a><a href="SharedExpenseNight.dc.html" aria-label="Add an expense, to-do or note" style="width: 48px; height: 48px; margin: 0 8px; flex-shrink: 0; border-radius: 14px; background: #FFC92B; color: #1C1D20; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></a><a href="MoneyNight.dc.html" style="flex: 1; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #A6A8A7; font-size: 12px; font-weight: 400"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></svg><span>Money</span></a><a href="JournalNight.dc.html" style="flex: 1; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #F2F4F1; font-size: 12px; font-weight: 500"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM80,208H48V48H80Zm96-56H112a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H112a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Z"/></svg><span>Journal</span></a></nav></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+
+class Component extends DCLogic {
+state = {m:2,inc:true};
+renderVals() {
+const moods=['Heavy','Low','Okay','Good','Light'].map((l,i)=>{const k=i===this.state.m;return {l,on:k,bg:["#323336", "#505254", "#7C7E7F", "#B2B4B2", "#F2F4F1"][i],ring:k?'0 0 0 3px #1C1D20, 0 0 0 5px #F2F4F1':'none',col:k?'#F2F4F1':'#A6A8A7',w:k?500:400,tap:()=>this.setState({m:i})};});
+const inc=this.state.inc;return {moods,inc,side:inc?'flex-end':'flex-start',track:inc?'#F2F4F1':'#77797A',flip:()=>this.setState({inc:!inc})};
+}
+}
+</script>
+</body>
+</html>

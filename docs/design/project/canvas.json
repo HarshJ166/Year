@@ -1,0 +1,478 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-27T12:00:00Z"
+ },
+ "title": "Habit, money and journal app screens",
+ "launch": {
+  "view": "canvas",
+  "page": "screens"
+ },
+ "pages": [
+  {
+   "id": "screens",
+   "name": "Screens"
+  },
+  {
+   "id": "new",
+   "name": "New screens"
+  },
+  {
+   "id": "fonts",
+   "name": "Other fonts"
+  },
+  {
+   "id": "colours",
+   "name": "Earlier colours"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Today",
+   "is_interactive": true
+  },
+  "Year.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Habits: the year",
+   "is_interactive": true
+  },
+  "Widget.dc.html": {
+   "x": 940,
+   "y": 482,
+   "w": 390,
+   "h": 844,
+   "title": "Home screen widgets",
+   "is_interactive": true
+  },
+  "SharedExpense.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Shared screenshot",
+   "is_interactive": true
+  },
+  "Money.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Money",
+   "is_interactive": true
+  },
+  "Journal.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Journal, 11:30 PM",
+   "is_interactive": true
+  },
+  "WeeklyNote.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Weekly note",
+   "is_interactive": true
+  },
+  "Web.dc.html": {
+   "x": 0,
+   "y": 1928,
+   "w": 1360,
+   "h": 700,
+   "title": "Web app",
+   "page": "screens",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "TodayPine.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A. Pine and marigold (current)",
+   "page": "colours",
+   "is_interactive": true
+  },
+  "TodayCobalt.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "B. Cobalt and coral",
+   "page": "colours",
+   "is_interactive": true
+  },
+  "TodayPlum.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "C. Plum and apricot",
+   "page": "colours",
+   "is_interactive": true
+  },
+  "MainNight.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Today, dark",
+   "page": "screens",
+   "is_interactive": true
+  },
+  "MoneyNight.dc.html": {
+   "x": 1880,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Money, dark",
+   "page": "screens",
+   "is_interactive": true
+  },
+  "JournalNight.dc.html": {
+   "x": 2350,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Journal, dark",
+   "page": "screens",
+   "is_interactive": true
+  },
+  "YearNight.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Habits, dark",
+   "page": "screens",
+   "is_interactive": true
+  },
+  "SharedExpenseNight.dc.html": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Shared screenshot, dark",
+   "page": "screens",
+   "is_interactive": true
+  },
+  "WeeklyNoteNight.dc.html": {
+   "x": 2820,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Weekly note, dark",
+   "page": "screens",
+   "is_interactive": true
+  },
+  "WebNight.dc.html": {
+   "x": 1440,
+   "y": 1928,
+   "w": 1360,
+   "h": 700,
+   "title": "Web app, dark",
+   "page": "screens",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "FontAnybodyMain.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Anybody: Today",
+   "page": "fonts",
+   "is_interactive": true
+  },
+  "FontAnybodyMoneyNight.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Anybody: Money, dark",
+   "page": "fonts",
+   "is_interactive": true
+  },
+  "FontBricolageMain.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Bricolage Grotesque: Today",
+   "page": "fonts",
+   "is_interactive": true
+  },
+  "FontBricolageMoneyNight.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Bricolage Grotesque: Money, dark",
+   "page": "fonts",
+   "is_interactive": true
+  },
+  "FirstDay.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "First day",
+   "page": "new",
+   "is_interactive": true
+  },
+  "FirstDayNight.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "First day, dark",
+   "page": "new",
+   "is_interactive": true
+  },
+  "RemindersTest.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Reminder test",
+   "page": "new",
+   "is_interactive": true
+  },
+  "RemindersTestNight.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Reminder test, dark",
+   "page": "new",
+   "is_interactive": true
+  },
+  "Yesterday.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Edit yesterday",
+   "page": "new",
+   "is_interactive": true
+  },
+  "YesterdayNight.dc.html": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Edit yesterday, dark",
+   "page": "new",
+   "is_interactive": true
+  },
+  "NewHabit.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Add a habit",
+   "page": "new",
+   "is_interactive": true
+  },
+  "NewHabitNight.dc.html": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Add a habit, dark",
+   "page": "new",
+   "is_interactive": true
+  },
+  "Offline.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Today, offline",
+   "page": "new",
+   "is_interactive": true
+  },
+  "OfflineNight.dc.html": {
+   "x": 1880,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Today, offline, dark",
+   "page": "new",
+   "is_interactive": true
+  },
+  "LargeTransfer.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Large transfer",
+   "page": "new",
+   "is_interactive": true
+  },
+  "LargeTransferNight.dc.html": {
+   "x": 2350,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Large transfer, dark",
+   "page": "new",
+   "is_interactive": true
+  },
+  "Duplicate.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Possible duplicate",
+   "page": "new",
+   "is_interactive": true
+  },
+  "DuplicateNight.dc.html": {
+   "x": 2820,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Possible duplicate, dark",
+   "page": "new",
+   "is_interactive": true
+  },
+  "Manual.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Unreadable or cash",
+   "page": "new",
+   "is_interactive": true
+  },
+  "ManualNight.dc.html": {
+   "x": 3290,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Unreadable or cash, dark",
+   "page": "new",
+   "is_interactive": true
+  },
+  "MoneyOver.dc.html": {
+   "x": 3760,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Over budget",
+   "page": "new",
+   "is_interactive": true
+  },
+  "MoneyOverNight.dc.html": {
+   "x": 3760,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Over budget, dark",
+   "page": "new",
+   "is_interactive": true
+  },
+  "Lock.dc.html": {
+   "x": 4230,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Locked",
+   "page": "new",
+   "is_interactive": true
+  },
+  "LockNight.dc.html": {
+   "x": 4230,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Locked, dark",
+   "page": "new",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 4700,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Settings and export",
+   "page": "new",
+   "is_interactive": true
+  },
+  "SettingsNight.dc.html": {
+   "x": 4700,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Settings and export, dark",
+   "page": "new",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Year.dc.html",
+  "Widget.dc.html",
+  "SharedExpense.dc.html",
+  "Money.dc.html",
+  "Journal.dc.html",
+  "WeeklyNote.dc.html",
+  "Web.dc.html",
+  "TodayPine.dc.html",
+  "TodayCobalt.dc.html",
+  "TodayPlum.dc.html",
+  "MainNight.dc.html",
+  "MoneyNight.dc.html",
+  "JournalNight.dc.html",
+  "YearNight.dc.html",
+  "SharedExpenseNight.dc.html",
+  "WeeklyNoteNight.dc.html",
+  "WebNight.dc.html",
+  "FontAnybodyMain.dc.html",
+  "FontAnybodyMoneyNight.dc.html",
+  "FontBricolageMain.dc.html",
+  "FontBricolageMoneyNight.dc.html",
+  "FirstDay.dc.html",
+  "FirstDayNight.dc.html",
+  "RemindersTest.dc.html",
+  "RemindersTestNight.dc.html",
+  "Yesterday.dc.html",
+  "YesterdayNight.dc.html",
+  "NewHabit.dc.html",
+  "NewHabitNight.dc.html",
+  "Offline.dc.html",
+  "OfflineNight.dc.html",
+  "LargeTransfer.dc.html",
+  "LargeTransferNight.dc.html",
+  "Duplicate.dc.html",
+  "DuplicateNight.dc.html",
+  "Manual.dc.html",
+  "ManualNight.dc.html",
+  "MoneyOver.dc.html",
+  "MoneyOverNight.dc.html",
+  "Lock.dc.html",
+  "LockNight.dc.html",
+  "Settings.dc.html",
+  "SettingsNight.dc.html"
+ ],
+ "notes": {
+  "sample": {
+   "x": 2880,
+   "y": 1928,
+   "w": 320,
+   "text": "All names, amounts and entries are made-up sample data."
+  }
+ },
+ "designSystems": []
+}

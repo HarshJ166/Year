@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Habits: the year</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#1C1D20}a:hover{color:#5A5C5E}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #1C1D20;outline-offset:2px}
+input::placeholder{color:#5A5C5E;opacity:1}
+@media (prefers-reduced-motion: reduce){span{transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #F2F4F1; color: #1C1D20; font-family: Parkinsans, system-ui, sans-serif; font-size: 16px; line-height: 1.4"><main style="flex: 1; min-height: 0; overflow: hidden auto; scrollbar-width: none; padding: 28px 24px 0; display: flex; flex-direction: column"><h1 style="margin: 0 0 14px; font-size: 16px; font-weight: 500">{{ title }}</h1><div style="display: flex; align-items: flex-end; justify-content: space-between"><p style="margin: 0; font-size: 82px; font-weight: 600; line-height: .95; letter-spacing: -0.025em">{{ tot }}</p><p style="margin: 0; text-align: right; font-size: 15px; line-height: 1.45; color: #5A5C5E">of {{ of }} days kept<br>{{ skipped }} days skipped</p></div>
+<div style="display: flex; justify-content: space-between; margin: 20px 0 16px; border-bottom: 1px solid #DCDEDB"><sc-for list="{{ tabs }}" as="c" hint-placeholder-count="5"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.tap }}" style="min-height: 44px; padding: 0 2px; border: 0; border-bottom: 2px solid {{ c.bar }}; margin-bottom: -1px; background: none; color: {{ c.col }}; font: 500 15px Parkinsans, system-ui, sans-serif; cursor: pointer">{{ c.l }}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 22px"><sc-for list="{{ months }}" as="m" hint-placeholder-count="12"><div style="display: flex; flex-direction: column; gap: 7px"><span style="font-size: 13px; font-weight: {{ m.w }}; color: {{ m.col }}">{{ m.name }}</span><div style="display: grid; grid-template-columns: repeat(7, 11px); justify-content: space-between; grid-template-rows: repeat(6, 11px); row-gap: 4px"><sc-for list="{{ m.days }}" as="d" hint-placeholder-count="31"><span style="border-radius: 50%; box-sizing: border-box; background: {{ d.bg }}; border: 1px solid {{ d.bd }}"></span></sc-for></div></div></sc-for></div><div style="display: flex; align-items: center; gap: 18px; margin: auto 0 10px; font-size: 13px; color: #5A5C5E"><span style="display: flex; align-items: center; gap: 7px"><span style="width: 11px; height: 11px; border-radius: 50%; background: #1C1D20"></span>Kept</span><span style="display: flex; align-items: center; gap: 7px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #868888"></span>Skipped</span><a href="NewHabit.dc.html" style="margin-left: auto; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 500">Add a habit</a></div></main><nav aria-label="Main" style="padding: 8px 10px 14px; display: flex; align-items: center; background: #F2F4F1; border-top: 1px solid #DCDEDB"><a href="Main.dc.html" style="flex: 1; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5A5C5E; font-size: 12px; font-weight: 400"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span>Today</span></a><a href="Year.dc.html" style="flex: 1; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #1C1D20; font-size: 12px; font-weight: 500"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM84,184a12,12,0,1,1,12-12A12,12,0,0,1,84,184Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,184Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,128,144Zm44,40a12,12,0,1,1,12-12A12,12,0,0,1,172,184Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,172,144Zm36-64H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z"/></svg><span>Habits</span></a><a href="SharedExpense.dc.html" aria-label="Add an expense, to-do or note" style="width: 48px; height: 48px; margin: 0 8px; flex-shrink: 0; border-radius: 14px; background: #FFC92B; color: #1C1D20; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></a><a href="Money.dc.html" style="flex: 1; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5A5C5E; font-size: 12px; font-weight: 400"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></svg><span>Money</span></a><a href="Journal.dc.html" style="flex: 1; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #5A5C5E; font-size: 12px; font-weight: 400"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M184,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h64A8,8,0,0,1,184,112Zm-8,24H112a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm48-88V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H72V48H48Zm160,0V48H88V208H208Z"/></svg><span>Journal</span></a></nav></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+
+const NAMES=['No added sugar','Walk 8,000 steps','Read 20 pages','In bed by midnight'];
+const TODAY=195, RATE=[86,80,72,66];
+const SKIP=new Set([140,141,142,175]);
+function hit(c,d){ if(SKIP.has(d)) return false; if(d===TODAY) return c<2; if(d>TODAY) return false; if(d>TODAY-[13,9,5,4][c]) return true; if(d===TODAY-[13,9,5,4][c]) return false; let x=((d+1)*7919+(c+3)*104729)%2147483647; x=(x*48271)%2147483647; x=(x*48271)%2147483647; return x%100<RATE[c]+Math.min(10,d/20); }
+function streak(c){ let d=hit(c,TODAY)?TODAY:TODAY-1,n=0; while(d>=0&&hit(c,d)){n++;d--;} return n; }
+function level(d){ return [0,1,2,3].filter(c=>hit(c,d)).length; }
+
+function total(c){ let n=0; for(let d=0;d<=TODAY;d++) if(hit(c,d)) n++; return n; }
+const RAMP=['#DCDEDB','#B4B6B5','#868888','#515355','#1C1D20'];
+function dot(d,c,now){ if(d>TODAY) return {bg:'transparent',bd:'#C9CBC8'}; if(d===TODAY) return {bg:'#FFC92B',bd:'#1C1D20'}; if(SKIP.has(d)) return {bg:'radial-gradient(circle, #868888 42%, transparent 48%)',bd:'transparent'}; const v=c<0?RAMP[level(d)]:(hit(c,d)?RAMP[4]:RAMP[0]); return {bg:v,bd:v}; }
+const YEAR=c=>Array.from({length:365},(_,d)=>dot(d,c));
+
+class Component extends DCLogic {
+state = {c:-1};
+renderVals() {
+const c=this.state.c;
+const tabs=['All','Sugar','Walk','Read','Sleep'].map((l,i)=>{const s=i-1===c;return {l,on:s,bar:s?'#1C1D20':'transparent',col:s?'#1C1D20':'#5A5C5E',tap:()=>this.setState({c:i-1})};});
+const len=[31,28,31,30,31,30,31,31,30,31,30,31];let d=0;
+const months=len.map((n,mi)=>{const off=(4+d)%7,days=[];for(let i=0;i<off;i++)days.push({bg:'transparent',bd:'transparent'});for(let i=0;i<n;i++)days.push(dot(d++,c));return {name:['January','February','March','April','May','June','July','August','September','October','November','December'][mi],days,w:mi===6?600:400,col:mi===6?'#1C1D20':'#5A5C5E'};});
+const ok=x=>c<0?level(x)>=3:hit(c,x);let tot=0;for(let x=0;x<=TODAY;x++)if(ok(x))tot++;
+return {tabs,months,tot,of:TODAY+1-SKIP.size,skipped:SKIP.size,title:c<0?'Three or more habits a day':NAMES[c]};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "year",
+  "account_id": "99f2c0c139ba85ff468c403b09e22774",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "year",
+      "database_id": "e2cbe474-9eaf-4287-8d63-d8d3c954ace4",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "BASE_URL": "https://year.work-harsh268.workers.dev"
+  },
+  "assets": {
+    "directory": "../dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#4B1F4F}a:hover{color:#A23B72}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #C65A2A;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; color: #261328; font-family: Onest, system-ui, sans-serif; font-size: 16px; line-height: 1.4"><header style="background: #4B1F4F; color: #FFFFFF; padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h1 style="margin: 0; font-size: 28px; font-weight: 600; line-height: 1.1">Thursday, 15 July</h1><span style="font-size: 14px; color: #DCC3DA">Day 196</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ week }}" as="d" hint-placeholder-count="7"><div style="display: flex; flex-direction: column; gap: 6px; align-items: center; font-size: 13px; color: #EFDFED"><div style="width: 100%; height: 40px; box-sizing: border-box; border-radius: 10px; background: {{ d.bg }}; border: 2px solid {{ d.bd }}"></div><span>{{ d.l }}</span></div></sc-for></div>
+<p style="margin: 0; font-size: 16px">{{ summary }}</p></header>
+<main style="flex: 1; padding: 18px 24px 0; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+<section><h2 style="margin: 0; font-size: 18px; font-weight: 600">Challenges</h2><sc-for list="{{ habits }}" as="h" hint-placeholder-count="4"><button type="button" aria-pressed="{{ h.on }}" onClick="{{ h.tap }}" style="display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 6px 0; border: 0; border-bottom: 1px solid #E7DAE4; background: none; color: #261328; font: 400 16px Onest, system-ui, sans-serif; text-align: left; cursor: pointer"><span style="width: 32px; height: 32px; box-sizing: border-box; border-radius: 10px; border: 2px solid {{ h.edge }}; background: {{ h.fill }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><sc-if value="{{ h.on }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M5.5 12.5l4.3 4.3 8.7-9.3"/></svg></sc-if></span><span style="flex: 1; font-weight: 500">{{ h.name }}</span><span style="font-size: 14px; color: #655563">{{ h.run }}</span></button></sc-for></section>
+<section><div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 18px; font-weight: 600">To do today</h2><button type="button" aria-label="Add a to-do" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #F7F0F5; color: #4B1F4F; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 5v14M5 12h14"/></svg></button></div><sc-for list="{{ todos }}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{ t.done }}" onClick="{{ t.tap }}" style="display: flex; align-items: center; gap: 14px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font: 400 16px Onest, system-ui, sans-serif; color: {{ t.col }}; text-align: left; cursor: pointer"><span style="width: 20px; height: 20px; margin: 0 6px; box-sizing: border-box; border-radius: 50%; border: 2px solid #4B1F4F; background: {{ t.fill }}; flex-shrink: 0"></span><span style="text-decoration: {{ t.line }}">{{ t.t }}</span></button></sc-for></section>
+<label for="note" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Note for today</label><textarea id="note" placeholder="Add a note for today" style="box-sizing: border-box; width: 100%; height: 48px; flex-shrink: 0; resize: none; border: 0; border-radius: 14px; background: #F7F0F5; color: #261328; padding: 12px 16px; font: 400 16px/1.5 Onest, system-ui, sans-serif"></textarea>
+</main><nav aria-label="Main" style="display: flex; padding: 6px 12px 12px; border-top: 1px solid #E7DAE4; background: #FFFFFF"><a href="#note" style="flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #4B1F4F; font-size: 12px; font-weight: 700"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.8-5"/></svg><span>Today</span></a><a href="#note" style="flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #655563; font-size: 12px; font-weight: 500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span>Habits</span></a><a href="#note" style="flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #655563; font-size: 12px; font-weight: 500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M7 5h10M7 9h10M7 5h3.5a4 4 0 010 8H7l7 6.5"/></svg><span>Money</span></a><a href="#note" style="flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #655563; font-size: 12px; font-weight: 500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M5 19l1-4L16.5 4.5l3 3L9 18l-4 1zM14 7l3 3"/></svg><span>Journal</span></a></nav></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+
+const NAMES=['No added sugar','Walk 8,000 steps','Read 20 pages','In bed by midnight'];
+const TODAY=195, RATE=[86,80,72,66];
+function hit(c,d){ if(d===TODAY) return c<2; if(d>TODAY) return false; if(d>TODAY-[13,9,5,4][c]) return true; if(d===TODAY-[13,9,5,4][c]) return false; let x=((d+1)*7919+(c+3)*104729)%2147483647; x=(x*48271)%2147483647; x=(x*48271)%2147483647; return x%100<RATE[c]+Math.min(10,d/20); }
+function streak(c){ let d=hit(c,TODAY)?TODAY:TODAY-1,n=0; while(d>=0&&hit(c,d)){n++;d--;} return n; }
+function level(d){ return [0,1,2,3].filter(c=>hit(c,d)).length; }
+const RAMP=['#EDE2EA','#ECC3D8','#C98BB0','#A23B72','#5E1F4E'];
+function paint(d,c){ if(d>TODAY) return {bg:'#FFFFFF',bd:'#E7DAE4'}; const v=c<0?RAMP[level(d)]:(hit(c,d)?'#A23B72':RAMP[0]); return {bg:v,bd:d===TODAY?'#C65A2A':v}; }
+
+class Component extends DCLogic {
+state = {on:[true,true,false,false],todos:[{t:'Pay electricity bill',done:true},{t:'Send July invoice',done:false},{t:'Call Mummy',done:false}]};
+renderVals() {
+const on=this.state.on;
+const habits=NAMES.map((name,c)=>{const base=streak(c)-(hit(c,TODAY)?1:0);return {name,on:on[c],fill:on[c]?'#A23B72':'#FFFFFF',edge:on[c]?'#A23B72':'#A08E9D',run:(base+(on[c]?1:0))+' days',tap:()=>this.setState({on:on.map((v,i)=>i===c?!v:v)})};});
+const n=on.filter(Boolean).length;
+const todos=this.state.todos.map((t,i)=>({...t,line:t.done?'line-through':'none',col:t.done?'#655563':'#261328',fill:t.done?'#4B1F4F':'#FFFFFF',tap:()=>this.setState({todos:this.state.todos.map((x,j)=>j===i?{...x,done:!x.done}:x)})}));
+const g=['#693A6C','#9A5C8C','#C98BB0','#ECC3D8','#FFF3F8'];
+const week=['M','T','W','T','F','S','S'].map((l,i)=>{const d=TODAY-3+i,v=d===TODAY?n:level(d);return {l,bg:d>TODAY?'transparent':g[v],bd:d===TODAY?'#FFB38A':(d>TODAY?'#693A6C':g[v])};});
+const summary=n===4?'All 4 done. Enjoy the evening.':n+' of 4 done today. '+(4-n)+' to go.';
+return {habits,todos,week,summary};
+}
+}
+</script>
+</body>
+</html>

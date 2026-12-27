@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit yesterday</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F4F1}a:hover{color:#A6A8A7}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #F2F4F1;outline-offset:2px}
+input::placeholder{color:#A6A8A7;opacity:1}
+@media (prefers-reduced-motion: reduce){span{transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #1C1D20; color: #F2F4F1; font-family: Parkinsans, system-ui, sans-serif; font-size: 16px; line-height: 1.4"><main style="flex: 1; min-height: 0; overflow: hidden auto; scrollbar-width: none; padding: 28px 24px 0; display: flex; flex-direction: column"><div style="display: flex; align-items: center; justify-content: space-between; margin: -8px 0 22px -10px"><a href="MainNight.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><span style="font-size: 15px; color: #A6A8A7">Wednesday, 14 July</span></div><h1 style="margin: 0; font-size: 30px; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance">Yesterday</h1><p style="margin: 10px 0 0; color: #A6A8A7">Skip rest days, travel or illness. Skipped days don’t count against you.</p>
+<div style="margin-top: 14px"><sc-for list="{{ rows }}" as="r" hint-placeholder-count="4"><section style="padding: 12px 0 0"><h2 style="margin: 0 0 8px; font-size: 17px; font-weight: 400; letter-spacing: -0.01em">{{ r.name }}</h2><div style="display: flex; padding: 3px; border: 1px solid #77797A; border-radius: 14px"><sc-for list="{{ r.opts }}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.tap }}" style="flex: 1; min-height: 40px; padding: 0 6px; border: 0; border-radius: 11px; background: {{ o.bg }}; color: {{ o.col }}; font: 500 14px Parkinsans, system-ui, sans-serif; line-height: 1.2; cursor: pointer">{{ o.l }}</button></sc-for></div></section></sc-for></div>
+<div style="flex: 1; min-height: 16px"></div><a href="MainNight.dc.html" style="min-height: 54px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #FFC92B; color: #1C1D20; font: 500 16px Parkinsans, system-ui, sans-serif; text-decoration: none">Save changes</a><button type="button" onClick="{{ all }}" style="min-height: 50px; margin: 6px 0 14px; border: 0; background: none; color: #F2F4F1; font: 500 16px Parkinsans, system-ui, sans-serif; cursor: pointer">Skip the whole day</button></main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+
+const NAMES=['No added sugar','Walk 8,000 steps','Read 20 pages','In bed by midnight'];
+const TODAY=195, RATE=[86,80,72,66];
+const SKIP=new Set([140,141,142,175]);
+function hit(c,d){ if(SKIP.has(d)) return false; if(d===TODAY) return c<2; if(d>TODAY) return false; if(d>TODAY-[13,9,5,4][c]) return true; if(d===TODAY-[13,9,5,4][c]) return false; let x=((d+1)*7919+(c+3)*104729)%2147483647; x=(x*48271)%2147483647; x=(x*48271)%2147483647; return x%100<RATE[c]+Math.min(10,d/20); }
+function streak(c){ let d=hit(c,TODAY)?TODAY:TODAY-1,n=0; while(d>=0&&hit(c,d)){n++;d--;} return n; }
+function level(d){ return [0,1,2,3].filter(c=>hit(c,d)).length; }
+
+function total(c){ let n=0; for(let d=0;d<=TODAY;d++) if(hit(c,d)) n++; return n; }
+const RAMP=['#323336','#505254','#7C7E7F','#B2B4B2','#F2F4F1'];
+function dot(d,c,now){ if(d>TODAY) return {bg:'transparent',bd:'#45464A'}; if(d===TODAY) return {bg:'#FFC92B',bd:'#FFC92B'}; if(SKIP.has(d)) return {bg:'radial-gradient(circle, #7C7E7F 42%, transparent 48%)',bd:'transparent'}; const v=c<0?RAMP[level(d)]:(hit(c,d)?RAMP[4]:RAMP[0]); return {bg:v,bd:v}; }
+const YEAR=c=>Array.from({length:365},(_,d)=>dot(d,c));
+const segs=(ls,on,f)=>ls.map((l,i)=>({l,on:i===on,bg:i===on?'#F2F4F1':'transparent',col:i===on?'#1C1D20':'#F2F4F1',tap:()=>f(i)}));
+class Component extends DCLogic {
+state = {v:[0,0,2,1]};
+renderVals() {
+const v=this.state.v;return {rows:NAMES.map((name,i)=>({name,opts:segs(['Kept','Missed','Skipped'],v[i],k=>this.setState({v:v.map((x,j)=>j===i?k:x)}))})),all:()=>this.setState({v:[2,2,2,2]})};
+}
+}
+</script>
+</body>
+</html>

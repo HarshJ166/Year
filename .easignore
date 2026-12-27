@@ -1,0 +1,12 @@
+node_modules/
+.git/
+.expo/
+.claude/
+docs/
+dist/
+/android
+/ios
+server/
+*.log
+.env*
+.dev.vars*

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings and export</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F4F1}a:hover{color:#A6A8A7}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #F2F4F1;outline-offset:2px}
+input::placeholder{color:#A6A8A7;opacity:1}
+@media (prefers-reduced-motion: reduce){span{transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #1C1D20; color: #F2F4F1; font-family: Parkinsans, system-ui, sans-serif; font-size: 16px; line-height: 1.4"><main style="flex: 1; min-height: 0; overflow: hidden auto; scrollbar-width: none; padding: 28px 24px 0; display: flex; flex-direction: column"><div style="display: flex; align-items: center; justify-content: space-between; margin: -8px 0 22px -10px"><a href="MainNight.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></a><span style="font-size: 15px; color: #A6A8A7"></span></div><h1 style="margin: 0; font-size: 30px; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance">Settings</h1><h2  style="margin: 0; font-size: 15px; font-weight: 500; color: #A6A8A7; display: block; margin: 24px 0 10px">Privacy</h2><div style="border-top: 1px solid #343538"><div style="display: flex; align-items: center; gap: 16px; min-height: 68px; border-bottom: 1px solid #343538"><div style="flex: 1"><div id="lock">Lock with fingerprint</div><div style="font-size: 14px; color: #A6A8A7">After one minute away</div></div><button type="button" role="switch" aria-labelledby="lock" aria-checked="{{ lock.on }}" onClick="{{ lock.tap }}" style="width: 50px; height: 44px; border: 0; background: none; padding: 7px 0; cursor: pointer"><span style="display: flex; justify-content: {{ lock.side }}; width: 50px; height: 30px; box-sizing: border-box; padding: 3px; border-radius: 15px; background: {{ lock.track }}"><span style="width: 24px; height: 24px; border-radius: 50%; background: #1C1D20"></span></span></button></div><div style="display: flex; align-items: center; gap: 16px; min-height: 68px; border-bottom: 1px solid #343538"><div style="flex: 1"><div id="hide">Hide amounts in alerts</div><div style="font-size: 14px; color: #A6A8A7">“Groceries is nearly used up”</div></div><button type="button" role="switch" aria-labelledby="hide" aria-checked="{{ hide.on }}" onClick="{{ hide.tap }}" style="width: 50px; height: 44px; border: 0; background: none; padding: 7px 0; cursor: pointer"><span style="display: flex; justify-content: {{ hide.side }}; width: 50px; height: 30px; box-sizing: border-box; padding: 3px; border-radius: 15px; background: {{ hide.track }}"><span style="width: 24px; height: 24px; border-radius: 50%; background: #1C1D20"></span></span></button></div></div><h2  style="margin: 0; font-size: 15px; font-weight: 500; color: #A6A8A7; display: block; margin: 24px 0 10px">Reminders</h2><div style="border-top: 1px solid #343538"><a href="RemindersTestNight.dc.html" style="display: flex; align-items: center; gap: 16px; min-height: 68px; border-bottom: 1px solid #343538; text-decoration: none"><span style="flex: 1">Test reminders<span style="display: block; font-size: 14px; color: #A6A8A7">Last arrived today, 11:30 PM</span></span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></svg></a></div><h2  style="margin: 0; font-size: 15px; font-weight: 500; color: #A6A8A7; display: block; margin: 24px 0 10px">Your data</h2><div style="border-top: 1px solid #343538"><a href="SettingsNight.dc.html" style="display: flex; align-items: center; gap: 16px; min-height: 68px; border-bottom: 1px solid #343538; text-decoration: none"><span style="flex: 1">Export everything<span style="display: block; font-size: 14px; color: #A6A8A7">Spreadsheet and text files</span></span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" style="flex-shrink: 0"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg></a></div><div style="flex: 1; min-height: 16px"></div><p style="margin: 0 0 20px; font-size: 14px; color: #A6A8A7">All changes synced today, 11:32 PM</p></main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+
+class Component extends DCLogic {
+state = {lock:true,hide:true};
+renderVals() {
+const m=k=>{const o=this.state[k];return {on:o,side:o?'flex-end':'flex-start',track:o?'#F2F4F1':'#77797A',tap:()=>this.setState({[k]:!o})};};return {lock:m('lock'),hide:m('hide')};
+}
+}
+</script>
+</body>
+</html>
