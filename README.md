@@ -8,10 +8,10 @@ It is a personal app. Sign-in and backup on the live server work only for its ow
 
 | | |
 |---|---|
-| **Android app** | [Download Year.apk](https://github.com/HarshJ166/Year/releases/latest/download/Year.apk) (106 MB) or see [all releases](https://github.com/HarshJ166/Year/releases) |
+| **Android app** | [Download Year.apk](https://github.com/HarshJ166/Year/releases/latest/download/Year.apk) (35 MB) or see [all releases](https://github.com/HarshJ166/Year/releases) |
 | **Web app** | [year.work-harsh268.workers.dev](https://year.work-harsh268.workers.dev) |
 
-To install on Android, open the link on the phone, download the APK, and allow installing from your browser when asked. To update, install the new one over the old one. Uninstalling first erases anything not backed up.
+To install on Android, open the link on the phone, download the APK, and allow installing from your browser when asked. From version 1.1.0, most updates arrive by themselves: the app downloads them when it opens and shows them the next time it starts. For the rest, install the new APK over the old one. Uninstalling first erases anything not backed up.
 
 ## Screens
 
@@ -46,6 +46,7 @@ Not built yet: a wider layout for large screens.
 - Synced data is stored in the owner's own Cloudflare account. It is not end-to-end encrypted.
 - Screenshots are sent to Cloudflare Workers AI to be read. The app and its server do not store them.
 - Journal entries go to Workers AI only when “Include in weekly note” is on for them.
+- The Android app asks Expo's update service for a new version when it starts. No journal, habit or spending data is sent.
 - No keys or passwords are in this repository.
 
 ## Run it
@@ -60,7 +61,7 @@ npm run check      # types and tests
 npm run lint
 ```
 
-The widget, reminders and lock need an Android build. With your own Expo account, change `owner`, `extra.eas.projectId` and `android.package` in `app.json`, then:
+The widget, reminders and lock need an Android build. With your own Expo account, change `owner`, `extra.eas.projectId`, `updates.url` and `android.package` in `app.json`, then:
 
 ```bash
 npx eas-cli build -p android --profile phone

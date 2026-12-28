@@ -2,7 +2,13 @@
   "expo": {
     "name": "Year",
     "slug": "year",
-    "version": "1.0.0",
+    "version": "1.1.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/f0ed5d81-6d96-4f55-8868-b9185ebffd99"
+    },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",

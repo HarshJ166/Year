@@ -6,6 +6,7 @@
   "build": {
     "phone": {
       "distribution": "internal",
+      "channel": "phone",
       "autoIncrement": true,
       "android": {
         "buildType": "apk"
