@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AppState, Pressable, Switch, TextInput, View } from 'react-native';
+import { AppState, Platform, Pressable, Switch, TextInput, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
 import { all, device, known, put, remove, useStore, type Entry } from '../db.ts';
 import { MOODS } from '../lib/csv.ts';
 import { dayOf, weekStart } from '../lib/days.ts';
@@ -41,9 +41,18 @@ export function EntryEditor({ day, header, title, tab }: { day: string; header: 
     const sub = AppState.addEventListener('change', (s) => { if (s !== 'active') flush(); });
     return () => { sub.remove(); flush(); };
   }, []);
+  // The box is always taller than its text, so the page is what scrolls. A box that is even slightly too short
+  // scrolls by itself: it keeps the drag from the page and leaves the last lines under the keyboard.
+  const scroll = useRef<ScrollViewInstance>(null), box = useRef<TextInputInstance>(null), atEnd = useRef(false), height = useRef(0), [tall, setTall] = useState(0);
+  /** When the keyboard opens, keeps the last line in view. Not when it closes, as you may be reading further up. */
+  const resized = (now: number) => {
+    const opened = now < height.current - 100;
+    height.current = now;
+    if (opened && atEnd.current && box.current?.isFocused()) scroll.current?.scrollToEnd({ animated: false });
+  };
   const ramp = c === dark ? c.ramp : [...c.ramp].reverse();
   return (
-    <Screen tab={tab} footer={
+    <Screen tab={tab} writing scroll={scroll} onResize={(x) => resized(x.nativeEvent.layout.height)} footer={
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, borderTopWidth: 1, borderColor: c.line, paddingTop: 8 }}>
         <View style={{ flex: 1 }}>
           <T>Include in weekly note</T>
@@ -72,9 +81,11 @@ export function EntryEditor({ day, header, title, tab }: { day: string; header: 
         <T kind="label" soft>What’s on your mind?</T>
         <T kind="small" soft role="status">{saved ? 'Saved' : ''}</T>
       </View>
-      <TextInput aria-label="What’s on your mind?" multiline maxLength={100000} value={e.text} onChangeText={(text) => change({ text })} onBlur={flush} textAlignVertical="top"
+      <TextInput ref={box} aria-label="What’s on your mind?" multiline maxLength={100000} value={e.text} onChangeText={(text) => change({ text })} onBlur={flush} textAlignVertical="top"
+        onSelectionChange={(x) => { atEnd.current = x.nativeEvent.selection.end > (pending.current?.text ?? e.text).trimEnd().length - 30; }}
+        onContentSizeChange={Platform.OS === 'web' ? undefined : (x) => setTall(x.nativeEvent.contentSize.height)}
         placeholder="A few lines are enough." placeholderTextColor={c.soft}
-        style={[{ flexGrow: 1, minHeight: 200, marginTop: 8, padding: 0, color: c.ink, fontFamily: font[400], fontSize: 19, lineHeight: 29 }, { outlineStyle: 'none' } as object]} />
+        style={[{ flexGrow: 1, flexShrink: 0, minHeight: Math.max(200, tall + 58), marginTop: 8, padding: 0, color: c.ink, fontFamily: font[400], fontSize: 19, lineHeight: 29 }, { outlineStyle: 'none', fieldSizing: 'content' } as object]} />
     </Screen>
   );
 }

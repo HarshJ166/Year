@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Pressable, TextInput, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Pressable, TextInput, View, type TextInputInstance } from 'react-native';
 import { Plus, X } from '../ui/icons.js';
 import { newId, put } from '../db.ts';
 import { rupees, toPaise } from '../lib/money.ts';
@@ -24,6 +24,14 @@ export default function Budget() {
   const unread = on.some((l) => limitOf(l) === null), nameless = on.some((l) => !l.name.trim() && (l.limit || was.some((w) => w.id === l.id)));
   const missing = !named.some((l) => l.group === 'account') ? 'Keep at least one account.' : !named.some((l) => l.group !== 'account') ? 'Keep at least one category.' : '';
   const problem = unread ? 'One of the limits isn’t a clear amount.' : nameless ? 'Give every line a name.' : missing;
+  // Next goes from a name to its own limit, from a limit to the next limit, and from an account to the next account.
+  const boxes = useRef<Record<string, TextInputInstance | null>>({});
+  const rows = (['daily', 'fixed', 'account'] as const).flatMap((g) => on.filter((l) => l.group === g));
+  const then = (l: Line, from: 'name' | 'limit') => {
+    const after = rows.slice(rows.indexOf(l) + 1).find((x) => (x.group === 'account') === (l.group === 'account'));
+    const key = from === 'name' && l.group !== 'account' ? `${l.id} limit` : after && `${after.id} ${from}`;
+    return { ref: (x: TextInputInstance | null) => { boxes.current[`${l.id} ${from}`] = x; }, returnKeyType: key ? 'next' : 'done', submitBehavior: key ? 'submit' : 'blurAndSubmit', onSubmitEditing: () => { if (key) boxes.current[key]?.focus(); } } as const;
+  };
   const save = () => {
     for (const l of lines) {
       const old = was.find((w) => w.id === l.id), name = l.name.trim();
@@ -41,8 +49,8 @@ export default function Budget() {
       <T kind="small" soft style={{ marginBottom: 10 }}>{note}</T>
       {on.filter((l) => l.group === group).map((l) => (
         <View key={l.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-          <TextInput aria-label={`${title}, name`} value={l.name} onChangeText={(name) => set(l.id, { name })} maxLength={24} autoFocus={l.id === added} placeholder={example} placeholderTextColor={c.soft} style={[input, grow, { minHeight: 48, paddingHorizontal: 12 }]} />
-          {group === 'account' ? null : <TextInput aria-label={`Monthly limit for ${l.name || 'this'} in ₹`} value={l.limit} onChangeText={(limit) => set(l.id, { limit })} keyboardType="decimal-pad" inputMode="decimal" maxLength={14}
+          <TextInput {...then(l, 'name')} aria-label={`${title}, name`} value={l.name} onChangeText={(name) => set(l.id, { name })} maxLength={24} autoFocus={l.id === added} placeholder={example} placeholderTextColor={c.soft} style={[input, grow, { minHeight: 48, paddingHorizontal: 12 }]} />
+          {group === 'account' ? null : <TextInput {...then(l, 'limit')} aria-label={`Monthly limit for ${l.name || 'this'} in ₹`} value={l.limit} onChangeText={(limit) => set(l.id, { limit })} keyboardType="decimal-pad" inputMode="decimal" maxLength={14}
             placeholder="₹ a month" placeholderTextColor={c.soft} style={[input, { width: 104, minHeight: 48, paddingHorizontal: 10, textAlign: 'right', borderColor: limitOf(l) === null ? c.ink : c.edge, borderWidth: limitOf(l) === null ? 2 : 1 }]} />}
           <IconButton label={`Remove ${l.name || 'this line'}`} onPress={() => set(l.id, { gone: true })} style={{ marginRight: -12 }}><X size={18} color={c.soft} /></IconButton>
         </View>

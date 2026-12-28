@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Pressable, TextInput, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Keyboard, Pressable, TextInput, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { CaretLeft, CaretRight } from '../ui/icons.js';
 import { all, newId, put, remove } from '../db.ts';
@@ -44,11 +44,15 @@ export default function EditSpend() {
     else leave();
   };
 
+  const scroll = useRef<ScrollViewInstance>(null), clock = useRef<TextInputInstance>(null), number = useRef<TextInputInstance>(null), at = useRef({ category: 0, account: 0 });
+  /** Puts the keyboard away and brings the next choice up. */
+  const goTo = (next: 'category' | 'account') => { Keyboard.dismiss(); scroll.current?.scrollTo({ y: at.current[next] }); };
+
   const cat = transfer || !s.category ? undefined : monthSummary(others, categories(), next.day).byCategory.find((x) => x.id === s.category);
   const left = cat ? cat.limit - cat.spent - effect(next) : 0, month = next.day.slice(0, 7) === today.slice(0, 7) ? 'this month' : `in ${MONTHS[+next.day.slice(5, 7) - 1]}`;
   const note = transfer ? 'This won’t count as spending.' : !cat?.limit || !amount ? '' : left >= 0 ? `${cat.name} will have ${rupees(left)} left ${month}.` : `${cat.name} will be ${rupees(-left)} over budget ${month}.`;
   return (
-    <Screen footer={
+    <Screen scroll={scroll} footer={
       <>
         {note ? <T kind="label" soft={!transfer && left > (cat?.limit ?? 0) * 0.2} style={{ marginBottom: 14 }}>{note}</T> : null}
         <Button title={`Save ${WHAT[s.kind]}`} disabled={!ok} onPress={save} />
@@ -60,7 +64,7 @@ export default function EditSpend() {
       {read ? <T role="status" soft={!read.note} style={{ marginTop: 8 }}>{read.note || 'Read from your screenshot. Nothing is saved yet.'}</T> : null}
       {old || read ? null : <View style={{ alignItems: 'flex-start', marginLeft: -16 }}><Button quiet title="Read a payment screenshot" onPress={() => pickScreenshot((path) => router.replace(path))} /></View>}
       <Field label="Amount in ₹" />
-      <TextInput aria-label="Amount in ₹" value={text} onChangeText={setText} autoFocus={unlocked && !old && !read?.text} keyboardType="decimal-pad" inputMode="decimal" maxLength={16}
+      <TextInput aria-label="Amount in ₹" value={text} onChangeText={setText} autoFocus={unlocked && !old && !read?.text} keyboardType="decimal-pad" inputMode="decimal" maxLength={16} returnKeyType="next" onSubmitEditing={() => goTo(transfer ? 'account' : 'category')}
         placeholder="0" placeholderTextColor={c.soft} style={[input, { minHeight: 84, fontFamily: font[600], fontSize: 48 }]} />
       {text && !amount ? <T kind="note" role="alert" style={{ marginTop: 8 }}>Enter an amount above ₹0, with at most two decimals.</T> : null}
       <View style={{ marginTop: 20 }}>
@@ -68,11 +72,11 @@ export default function EditSpend() {
       </View>
       {transfer ? null : (
         <>
-          <Field label="Category" />
-          <Chips label="Category" value={s.category} onChange={(category) => set({ category })} options={cats.map((x) => [x.id, x.name])} />
+          <Field label="Category" onLayout={(e) => { at.current.category = e.nativeEvent.layout.y; }} />
+          <Chips label="Category" value={s.category} onChange={(category) => { set({ category }); goTo('account'); }} options={cats.map((x) => [x.id, x.name])} />
         </>
       )}
-      <Field label={s.kind === 'refund' ? 'Refunded to' : 'Paid from'} />
+      <Field label={s.kind === 'refund' ? 'Refunded to' : 'Paid from'} onLayout={(e) => { at.current.account = e.nativeEvent.layout.y; }} />
       {open.length <= 3
         ? <Segments label="Account" value={s.account} onChange={(account) => set({ account })} options={open.map((a) => [a.id, a.name])} />
         : <Chips label="Account" value={s.account} onChange={(account) => set({ account })} options={open.map((a) => [a.id, a.name])} />}
@@ -80,8 +84,8 @@ export default function EditSpend() {
       {when ? (
         <View style={{ marginTop: 8 }}>
           <View style={{ flexDirection: 'row', gap: 10 }}>
-            <TextInput aria-label="Date, day/month/year" value={when.date} onChangeText={(date) => setWhen({ ...when, date })} maxLength={10} placeholder="DD/MM/YYYY" placeholderTextColor={c.soft} style={[input, { flex: 3, minWidth: 0 }]} />
-            <TextInput aria-label="Time, 24 hour" value={when.time} onChangeText={(time) => setWhen({ ...when, time })} maxLength={5} placeholder="HH:MM" placeholderTextColor={c.soft} style={[input, { flex: 2, minWidth: 0 }]} />
+            <TextInput aria-label="Date, day/month/year" value={when.date} onChangeText={(date) => { setWhen({ ...when, date }); if (date.length === 10 && when.date.length < 10) clock.current?.focus(); }} maxLength={10} returnKeyType="next" submitBehavior="submit" onSubmitEditing={() => clock.current?.focus()} placeholder="DD/MM/YYYY" placeholderTextColor={c.soft} style={[input, { flex: 3, minWidth: 0 }]} />
+            <TextInput ref={clock} selectTextOnFocus aria-label="Time, 24 hour" value={when.time} onChangeText={(time) => setWhen({ ...when, time })} maxLength={5} placeholder="HH:MM" placeholderTextColor={c.soft} style={[input, { flex: 2, minWidth: 0 }]} />
           </View>
           {whenOk ? null : <T kind="note" role="alert" style={{ marginTop: 8 }}>{`Use a date and 24-hour time that aren’t in the future, like ${asTyped({ ...s, day: addDays(today, -1) }).date} and 17:40.`}</T>}
         </View>
@@ -93,12 +97,12 @@ export default function EditSpend() {
         {s.day < today ? <IconButton label="Day after" onPress={() => set({ day: addDays(s.day, 1) })}><CaretRight size={20} color={c.ink} /></IconButton> : <View style={{ width: 44 }} />}
       </View>}
       <Field label="Where or what for? (optional)" style={{ marginTop: 14 }} />
-      <TextInput aria-label="Where or what for?" value={s.shop} onChangeText={(shop) => set({ shop })} maxLength={100} returnKeyType="done"
+      <TextInput aria-label="Where or what for?" value={s.shop} onChangeText={(shop) => set({ shop })} maxLength={100} returnKeyType={read || old?.ref ? 'next' : 'done'} submitBehavior={read || old?.ref ? 'submit' : 'blurAndSubmit'} onSubmitEditing={() => number.current?.focus()}
         placeholder="Sharma General Store" placeholderTextColor={c.soft} style={input} />
       {read || old?.ref ? (
         <>
           <Field label="Payment number (optional)" />
-          <TextInput aria-label="Payment number" value={s.ref} onChangeText={(ref) => set({ ref })} maxLength={100} autoCapitalize="characters" autoCorrect={false} style={input} />
+          <TextInput ref={number} aria-label="Payment number" value={s.ref} onChangeText={(ref) => set({ ref })} maxLength={100} autoCapitalize="characters" autoCorrect={false} style={input} />
         </>
       ) : null}
     </Screen>

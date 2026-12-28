@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { AppState, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { useEffect, useState, type ReactNode, type Ref } from 'react';
+import { AppState, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent, type ScrollViewInstance, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
@@ -35,12 +35,14 @@ export function T({ kind = 'body', soft, style, ...p }: TextProps & { kind?: key
     style={[{ color: soft ? c.soft : c.ink, fontFamily: font[w] }, k, style]} />;
 }
 
-export function Screen({ children, footer, tab }: { children: ReactNode; footer?: ReactNode; tab?: boolean }) {
+/** Dragging puts the keyboard away, to make room for the rest of a form. Not while writing, where you scroll to read back. */
+export function Screen({ children, footer, tab, writing, scroll, onResize }:
+  { children: ReactNode; footer?: ReactNode; tab?: boolean; writing?: boolean; scroll?: Ref<ScrollViewInstance>; onResize?: (e: LayoutChangeEvent) => void }) {
   const c = useTheme();
   return (
     <SafeAreaView edges={tab ? ['top'] : ['top', 'bottom']} style={{ flex: 1, backgroundColor: c.bg }}>
       <KeyboardAvoidingView behavior="padding" enabled={Platform.OS === 'android'} style={s.column}>
-        <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, tab && !footer && { paddingBottom: 96 }]}>{children}</ScrollView>
+        <ScrollView ref={scroll} onLayout={onResize} keyboardDismissMode={writing || Platform.OS === 'web' ? 'none' : 'on-drag'} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, tab && !footer && { paddingBottom: 96 }]}>{children}</ScrollView>
         {footer ? <View style={s.footer}>{footer}</View> : null}
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -139,8 +141,8 @@ export function Dots({ dots, cols, size, gapX, gapY, offset, label, fixed }:
     </View>
   );
 }
-export function Field({ label, style }: { label: string; style?: StyleProp<TextStyle> }) {
-  return <T kind="label" soft style={[{ marginTop: 24, marginBottom: 10 }, style]}>{label}</T>;
+export function Field({ label, style, onLayout }: { label: string; style?: StyleProp<TextStyle>; onLayout?: (e: LayoutChangeEvent) => void }) {
+  return <T kind="label" soft onLayout={onLayout} style={[{ marginTop: 24, marginBottom: 10 }, style]}>{label}</T>;
 }
 export const useInput = (): TextStyle => {
   const c = useTheme();
