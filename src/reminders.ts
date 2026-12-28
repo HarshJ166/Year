@@ -1,8 +1,9 @@
 import * as Notifications from 'expo-notifications';
 import { useEffect, useState } from 'react';
 import { AppState, Linking, Platform } from 'react-native';
-import { setSetting, setting } from './db.ts';
+import { all, device, setSetting, setting } from './db.ts';
 import { clock, maybeLate } from './lib/clock.ts';
+import { addDays, dayOf, weekStart } from './lib/days.ts';
 
 export { clock };
 
@@ -57,6 +58,21 @@ export async function schedule() {
   };
   await daily('morning', 'Good morning', 'See today’s habits, and answer for last night.');
   await daily('night', 'How was today?', 'Mark your habits and write a few lines.');
+}
+/** Monday's reminder that the weekly note is there. Only set while this week has an entry for it, and you are signed in. */
+export async function weekReminder() {
+  if (!native) return;
+  const monday = weekStart(dayOf(new Date())), next = addDays(monday, 7);
+  const wanted = !!device('account') && [...all('entry')].some(([day, e]) => day >= monday && day < next && e.weekly && e.text.trim());
+  // Signed out: this morning's goes too, if it has not been delivered yet.
+  if (!device('account')) await Notifications.cancelScheduledNotificationAsync(`week.${monday}`);
+  if (!wanted) return Notifications.cancelScheduledNotificationAsync(`week.${next}`);
+  if (!(await status()).allowed) return;
+  await channel();
+  await Notifications.scheduleNotificationAsync({
+    identifier: `week.${next}`, content: { title: 'A look back at your week', body: 'Your weekly note should be ready.', data: { url: '/week' } },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(`${next}T09:00:00`), channelId: CHANNEL },
+  });
 }
 /** Asks for permission if needed, then sends a reminder in five seconds. False if notifications are blocked. */
 export async function sendTest(): Promise<boolean> {

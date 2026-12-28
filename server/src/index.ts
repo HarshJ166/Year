@@ -3,6 +3,7 @@ import { bodyLimit } from 'hono/body-limit';
 import { allowed, configured, createAuth, type Env } from './auth.ts';
 import { parseAsk, readReceipt } from './receipt.ts';
 import { parse, sync } from './sync.ts';
+import { weekly } from './week.ts';
 
 let auth: ReturnType<typeof createAuth> | undefined;
 const app = new Hono<{ Bindings: Env; Variables: { user: string } }>();
@@ -44,4 +45,6 @@ app.post('/api/receipt', async (c) => {
 });
 app.notFound((c) => c.text('Year is not set up yet.', 404));
 
-export default app;
+export default Object.assign(app, {
+  scheduled: (e: ScheduledController, env: Env) => weekly(env, e.scheduledTime),
+});

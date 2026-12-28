@@ -1,20 +1,27 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState, Pressable, Switch, TextInput, View } from 'react-native';
-import { all, put, remove, useStore, type Entry } from '../db.ts';
+import { all, device, known, put, remove, useStore, type Entry } from '../db.ts';
 import { MOODS } from '../lib/csv.ts';
+import { dayOf, weekStart } from '../lib/days.ts';
+import { weekClosed } from '../lib/week.ts';
+import { BACKED_UP, useSyncState } from '../sync.ts';
 import { dark, font, useTheme } from '../theme.ts';
 import { Screen, T } from './index.tsx';
 
 /** One day's journal entry. It saves itself a moment after each change, and when you leave. */
 export function EntryEditor({ day, header, title, tab }: { day: string; header: ReactNode; title: string; tab?: boolean }) {
-  const c = useTheme();
+  const c = useTheme(), { account, note } = useSyncState(), week = weekStart(day);
   useStore();
+  const over = weekClosed(week, new Date(), !!known('week', week)), here = known('entry', day);
+  // Once this device has synced, the server may hold an older copy with the switch on, until this one gets there.
+  const [turnedOff, setTurnedOff] = useState(false);
   // Only what was just typed is held here. Everything else always comes from storage, because this
   // screen stays open while another screen or device may change the same entry.
   const [draft, setDraft] = useState<Partial<Entry> | null>(null);
   const pending = useRef<Partial<Entry> | null>(null), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const stored = () => all('entry').get(day) ?? { mood: null, text: '', weekly: false };
   const e: Entry = { ...stored(), ...draft }, saved = !draft && all('entry').has(day);
+  const behind = !!device('id') && (!!draft || !!here?.dirty) && (turnedOff || note !== BACKED_UP);
   const flush = () => {
     clearTimeout(timer.current);
     if (!pending.current) return;
@@ -40,9 +47,9 @@ export function EntryEditor({ day, header, title, tab }: { day: string; header: 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, borderTopWidth: 1, borderColor: c.line, paddingTop: 8 }}>
         <View style={{ flex: 1 }}>
           <T>Include in weekly note</T>
-          <T kind="small" soft>{e.weekly ? 'AI will read this entry on Sunday.' : 'This entry stays out of the AI note.'}</T>
+          <T kind="small" soft>{over ? 'This week is over, so AI won’t read it now.' : !e.weekly && behind ? 'Off here. Your latest change isn’t backed up yet.' : !e.weekly ? 'This entry stays out of the AI note.' : account ? week === weekStart(dayOf(new Date())) ? 'AI reads this entry after Sunday.' : 'The note for that week is written today.' : 'Sign in from Profile to get the note.'}</T>
         </View>
-        <Switch aria-label="Include in weekly note" value={e.weekly} onValueChange={(weekly) => change({ weekly })}
+        <Switch aria-label="Include in weekly note" value={e.weekly} onValueChange={(weekly) => { setTurnedOff(!weekly); change({ weekly }); }}
           trackColor={{ true: c.ink, false: c.edge }} thumbColor={e.weekly ? c.bg : c.ink} {...({ activeThumbColor: c.bg } as object)} />
       </View>
     }>

@@ -26,6 +26,10 @@
       "/api/*"
     ]
   },
+  // Monday in India: 4:15 AM, once the journal's Sunday is over, then 6:15 AM, 12:15 PM and 8:15 PM in case that failed.
+  "triggers": {
+    "crons": ["45 22 * * SUN", "45 0,6,14 * * MON"]
+  },
   "ai": {
     "binding": "AI",
     "remote": true

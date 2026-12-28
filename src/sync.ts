@@ -16,6 +16,8 @@ const listeners = new Set<() => void>();
 const show = (o: Partial<typeof state>) => { state = { ...state, ...o }; listeners.forEach((l) => l()); };
 export const useSyncState = () => useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => state, () => state);
 
+export const BACKED_UP = 'Everything is backed up';
+
 let checked = 0;
 function ended() {
   setDevice('account', null); setDevice('ended', '1');
@@ -46,6 +48,8 @@ export async function signOut() {
     if (!state.account) return;
     if (unsent().length) return show({ note: 'Still signed in: some changes aren’t backed up yet.' });
   }
+  // On the phone, auth.signOut() throws the key away before it asks the server, so the server is told first.
+  if (!web && !(await post('/api/auth/sign-out', {}).catch(() => null))?.ok && state.account) return show({ note: 'Still signed in: check your internet and try again.' });
   const { error } = await auth.signOut().catch(() => ({ error: true }));
   if (web && error) return show({ note: 'Still signed in: check your internet and try again.' });
   setDevice('account', null); setDevice('name', null); setDevice('cursor', null); setDevice('ended', null);
@@ -61,7 +65,7 @@ export async function post(path: string, body: unknown, wait = 20_000) {
   const cookie = web ? '' : await (auth as unknown as { getCookie: () => Promise<string> }).getCookie();
   const r = await fetch(SERVER + path, {
     method: 'POST', credentials: web ? 'same-origin' : 'omit', signal: AbortSignal.timeout(wait),
-    headers: { 'content-type': 'application/json', ...(cookie ? { cookie } : null) }, body: JSON.stringify(body),
+    headers: { 'content-type': 'application/json', ...(cookie ? { cookie, 'expo-origin': 'year365://' } : null) }, body: JSON.stringify(body),
   });
   if (state.account && (r.status === 401 || r.status === 403)) ended();
   return r;
@@ -87,7 +91,7 @@ export async function sync() {
       receive(changes, a.kept, a.rows, a.cursor);
       more = a.more || changes.length > 0;
     }
-    show({ note: 'Everything is backed up' });
+    show({ note: BACKED_UP });
   } catch (e) {
     console.warn(e);
     show({ note: 'Not backed up yet. It will retry when you’re online.' });
@@ -105,7 +109,7 @@ export function useSync(ready: boolean, version: number) {
     if (state.account) sync();
     else if (web) whoAmI().then(sync).catch(() => {});
     const timer = setInterval(() => { if (AppState.currentState === 'active') sync(); }, 60_000);
-    const sub = AppState.addEventListener('change', (s) => { if (s === 'active') sync(); });
+    const sub = AppState.addEventListener('change', (s) => { if (s !== 'inactive') Promise.resolve().then(sync); }); // on leaving too, once the open screen has saved
     return () => { clearInterval(timer); sub.remove(); };
   }, [ready]);
   useEffect(() => {

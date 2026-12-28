@@ -16,6 +16,7 @@ export function toCsv(rows: ExportRow[]): string {
     if (r.kind === 'habit') return [r.kind, d.start, d.name, d.end ? `ended ${d.end}` : 'active'];
     if (r.kind === 'todo') return [r.kind, d.day, d.title, d.done ? 'done' : 'open'];
     if (r.kind === 'entry') return [r.kind, r.id, d.mood === null ? '' : MOODS[d.mood], d.text];
+    if (r.kind === 'week') return [r.kind, r.id, d.title, [d.cameUp, d.helped, d.next].filter(Boolean).join(' ')];
     if (r.kind === 'note') return [r.kind, d.day, '', d.text];
     // Rupees, as they count towards spending: refunds are negative and own transfers are 0.
     if (r.kind === 'spend') return [r.kind, d.day, d.shop, [d.kind, nameIn(categories, d.category), nameIn(accounts, d.account)].filter(Boolean).join(', '), (effect(d) / 100).toFixed(2)];

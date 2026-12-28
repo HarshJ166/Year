@@ -36,14 +36,16 @@ The names and amounts shown are made up.
 - **Spending:** budgets by category, what is safe to spend each day, refunds, transfers between your own accounts, and alerts at 80% and 100%. All in ₹.
 - **Payment screenshots:** share one from a payment app, or upload it. The details are filled in for you to check, and nothing is saved until you press save. Repeats are flagged.
 - **Fingerprint lock (Android):** off by default. Locks after a minute away and hides the app in the recent apps view.
+- **Weekly note:** on Monday, a short AI reflection on the journal entries you chose to include. If an entry sounds like you may be in danger, it shows helplines instead.
 - **Works offline:** everything is stored on the device first and syncs when it can. Export it all as one spreadsheet file at any time.
 
-Not built yet: the weekly AI note and a wider layout for large screens.
+Not built yet: a wider layout for large screens.
 
 ## Privacy
 
 - Synced data is stored in the owner's own Cloudflare account. It is not end-to-end encrypted.
 - Screenshots are sent to Cloudflare Workers AI to be read. The app and its server do not store them.
+- Journal entries go to Workers AI only when “Include in weekly note” is on for them.
 - No keys or passwords are in this repository.
 
 ## Run it

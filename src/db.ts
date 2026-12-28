@@ -3,6 +3,7 @@ import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 import type { Habit, State } from './lib/habits.ts';
 import type { Account, Category, Spend } from './lib/money.ts';
+import type { Week } from './lib/week.ts';
 
 // One table for every kind of record keeps sync and export to a single code path.
 // ponytail: everything is held in memory; fine for one person's years, page by kind if it ever isn't.
@@ -10,7 +11,7 @@ export type Todo = { title: string; done: boolean; day: string };
 /** One per day, with the day as its id. Mood runs from 0 (heavy) to 4 (light). */
 export type Entry = { mood: number | null; text: string; weekly: boolean };
 export type Note = { text: string; day: string };
-export type Kinds = { habit: Habit; mark: { state: State }; todo: Todo; entry: Entry; note: Note; spend: Spend; category: Category; account: Account; setting: { value: string } };
+export type Kinds = { habit: Habit; mark: { state: State }; todo: Todo; entry: Entry; note: Note; spend: Spend; category: Category; account: Account; week: Week; setting: { value: string } };
 export type Kind = keyof Kinds;
 export type Row = { kind: string; id: string; data: string; updated_at: number; deleted: number };
 export type Change = Row & { base: number };
@@ -65,6 +66,9 @@ export const setting = (id: string) => all('setting').get(id)?.value;
 export const setSetting = (id: string, value: string) => put('setting', id, { value });
 export const exportRows = () =>
   db.getAllSync<Row>('SELECT kind, id, data, updated_at, deleted FROM records WHERE deleted = 0 ORDER BY kind, id');
+
+/** What this device knows of a record, even a deleted one. base is above 0 once the server has it. */
+export const known = (kind: Kind, id: string) => db.getFirstSync<{ base: number; dirty: number }>('SELECT base, dirty FROM records WHERE kind = ? AND id = ?', kind, id);
 
 /** Facts about this device only, never synced or exported. */
 export const device = (key: string) => db.getFirstSync<{ value: string }>('SELECT value FROM device WHERE key = ?', key)?.value;

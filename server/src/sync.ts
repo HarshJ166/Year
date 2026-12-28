@@ -4,7 +4,7 @@ export type Change = Omit<Row, 'seq'> & { base: number };
 /** now is the device's own clock when it sent this. */
 export type Sent = { since: number; now: number; device: string; changes: Change[] };
 export const PAGE = 500;
-const KINDS = new Set(['habit', 'mark', 'todo', 'entry', 'note', 'setting', 'spend', 'category', 'account']);
+const KINDS = new Set(['habit', 'mark', 'todo', 'entry', 'note', 'setting', 'spend', 'category', 'account', 'week']);
 
 function isChange(r: unknown): r is Change {
   const x = r as Change;
